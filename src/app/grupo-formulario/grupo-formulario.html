@@ -1,0 +1,26 @@
+<div class="container align-items-center">
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <label class="col-form-label" for="first-name">Nombre </label>
+    <input
+      class="form-control"
+      id="first-name"
+      type="text"
+      formControlName="name"
+    />
+    <label class="col-form-label" for="surname">Apellido </label>
+    <input
+      class="form-control"
+      id="surname"
+      type="text"
+      formControlName="surname"
+    />
+    <p class="form-text">Completa el formulario para enviar el formulario.</p>
+    <button
+      type="submit"
+      [disabled]="!profileForm.valid"
+      class="btn btn-primary"
+    >
+      Submit
+    </button>
+  </form>
+</div>

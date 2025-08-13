@@ -1,0 +1,47 @@
+<div class="container align-items-center">
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <label class="col-form-label" for="firstName">Nombre </label>
+    <input
+      class="form-control"
+      id="firstName"
+      type="text"
+      formControlName="firstName"
+    />
+    <label class="col-form-label" for="lastName">Apellido </label>
+    <input
+      class="form-control"
+      id="lastName"
+      type="text"
+      formControlName="lastName"
+    />
+    <div formArrayName="aliases">
+      <h2>Aliases</h2>
+      <button type="button" (click)="addAlias()" class="btn btn-primary">
+        + Add another alias
+      </button>
+      @for (alias of aliases.controls; track $index; let i = $index) {
+      <div>
+        <!-- The repeated alias template -->
+        <label for="alias-{{ i }}">Alias:</label>
+        <input
+          id="alias-{{ i }}"
+          type="text"
+          [formControlName]="i"
+          class="form-control"
+        />
+      </div>
+      }
+    </div>
+    <p class="form-text">
+      Completa el formulario para enviar el formulario. Estado:
+      {{ profileForm.status }}
+    </p>
+    <button
+      type="submit"
+      [disabled]="!profileForm.valid"
+      class="btn btn-primary"
+    >
+      Submit
+    </button>
+  </form>
+</div>

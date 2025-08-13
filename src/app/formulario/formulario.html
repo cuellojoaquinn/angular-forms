@@ -1,0 +1,17 @@
+<!-- [formControl] conexion entre pantalla e instancia de FormControl del componente de la clase -->
+<div class="container input-group mb-3">
+  <span class="input-group-text" id="inputGroup-sizing-sm">Nombre: </span>
+  <input
+    type="text"
+    class="form-control"
+    aria-label="Su nombre"
+    aria-describedby="inputGroup-sizing-sm"
+    [formControl]="name"
+  />
+  @if(name.value){
+  <span class="input-group-text" (click)="clearInputName()">x</span>
+  }
+  <button type="button" (click)="showName()" class="btn btn-primary">
+    Ver nombre
+  </button>
+</div>
