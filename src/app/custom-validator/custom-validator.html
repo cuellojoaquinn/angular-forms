@@ -1,0 +1,19 @@
+<div class="container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="password">Contraseña: </label>
+    <input type="password" id="password" formControlName="password" />
+
+    @if (password?.invalid && (password?.dirty || password?.touched)) {
+    <div class="alert alert-danger">
+      @if (password?.hasError('required')) {
+      <div>La contraseña es obligatoria.</div>
+      } @if (password?.hasError('patternMismatch')) {
+      <div>La contraseña no cumple con el patrón requerido.</div>
+      }
+    </div>
+    }
+
+    <!-- 👇 El botón va siempre disponible -->
+    <button type="submit" [disabled]="form.invalid">Enviar</button>
+  </form>
+</div>

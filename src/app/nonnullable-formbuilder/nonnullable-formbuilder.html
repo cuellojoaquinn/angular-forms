@@ -1,0 +1,14 @@
+<div class="container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="name">Name:</label>
+    <input id="name" type="text" formControlName="name" />
+    <label for="email">Email:</label>
+    <input id="email" type="email" formControlName="email" />
+    <label for="psw">Password:</label>
+    <input id="psw" type="password" formControlName="password" />
+    <p>Estado del formulario: {{ form.status }}</p>
+    <button type="submit" [disabled]="!form.valid" class="btn btn-primary">
+      Submit
+    </button>
+  </form>
+</div>
